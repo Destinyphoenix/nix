@@ -3,7 +3,7 @@
 
   ../../hm-modules/sway/displays.nix
 
-  ../../hm-modules/LaTex/latex.nix
+  ../../hm-modules/zed/latex.nix
   ../../hm-modules/sway/protonvpn.nix
   #../../hm-modules/pass.nix
   # {

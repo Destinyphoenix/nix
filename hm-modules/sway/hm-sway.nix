@@ -18,6 +18,24 @@ let
   swaylock = lib.getExe config.programs.swaylock.package;
   swaymsg = "${pkgs.sway}/bin/swaymsg";
   makoctl = lib.getExe' config.services.mako.package "makoctl";
+
+  # Super+L: sperren, dann ohne Eingabe nach 5 s Bildschirm aus, nach 3 min
+  # Suspend. Eigene swayidle-Instanz, die nur so lange lebt wie swaylock –
+  # die normalen Idle-Zeiten aus swayidle.nix bleiben unberührt.
+  lockScreen = pkgs.writeShellScript "lock-screen" ''
+    # schon gesperrt -> nicht noch eine Instanz starten
+    ${pkgs.procps}/bin/pgrep -x swaylock >/dev/null && exit 0
+
+    ${lib.getExe config.services.swayidle.package} \
+      timeout 5 "${swaymsg} 'output * power off'" \
+      resume "${swaymsg} 'output * power on'" \
+      timeout 180 "${lib.getBin pkgs.systemd}/bin/systemctl suspend" &
+    idle=$!
+    trap 'kill "$idle"' EXIT
+
+    # ohne -f: blockiert bis zum Entsperren
+    ${swaylock}
+  '';
 in
 {
   imports = [
@@ -153,7 +171,7 @@ in
         "Mod4+F9" = "exec gammastep -x"; # identity / Filter aus
         "Mod4+F10" = "exec gammastep -O 4000"; # manuell warm
 
-        "Mod4+l" = "exec  ${swaylock} -f";
+        "Mod4+l" = "exec ${lockScreen}";
         "Mod4+Shift+b" = "exec tofi-bluetooth"; # Bluetooth-Picker (tofi)
         "Mod4+Shift+a" = "exec tofi-audio-output";
         "Mod4+Shift+m" = "exec tofi-audio-input";

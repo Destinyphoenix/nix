@@ -48,7 +48,7 @@
       defaultHomeModules = [
         ./hm-modules/tofi/tofi.nix
         ./hm-modules/git.nix
-        ./hm-modules/zed.nix
+        ./hm-modules/zed/zed.nix
         ./hm-modules/brave.nix
         ./hm-modules/obsidian.nix
         ./hm-modules/sway/hm-sway.nix

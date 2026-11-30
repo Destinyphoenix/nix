@@ -10,7 +10,7 @@ in
     # hm + "/waybar.nix"
     (hm + "/tofi/tofi.nix")
     (hm + "/git.nix")
-    (hm + "/zed.nix")
+    (hm + "/zed/zed.nix")
     (hm + "/brave.nix")
     (hm + "/sway/hm-sway.nix")
     (hm + "/terminal.nix")

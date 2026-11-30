@@ -4,7 +4,7 @@
 #   ~/.config/BraveSoftware/Brave-Browser/External Extensions/<id>.json
 # mit dem Inhalt { "external_update_url": ... }.
 #
-# WICHTIG — anders als git.nix oder zed.nix ist das NICHT reproduzierbar:
+# WICHTIG — anders als git.nix oder zed/zed.nix ist das NICHT reproduzierbar:
 # Nix legt nur einen "bitte installieren"-Zettel ab, die Extension selbst lädt
 # Brave zur Laufzeit aus dem Chrome Web Store. Keine gepinnte Version, kein
 # Hash, beim `nixos-rebuild build` wird nichts heruntergeladen, und du kannst

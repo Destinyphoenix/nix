@@ -6,7 +6,7 @@
 #   vorwärts:   Speichern in Zed -> latexmk baut -> Zathura springt zur Cursorzeile
 #   rückwärts:  Strg+Klick im PDF -> Zed springt zur passenden Zeile im .tex
 #
-# Ergänzt nur die bestehende Zed-Config aus hm-modules/zed.nix – Listen
+# Ergänzt nur die bestehende Zed-Config aus hm-modules/zed/zed.nix – Listen
 # (extensions, extraPackages) und userSettings werden von HM zusammengeführt.
 {
   pkgs,

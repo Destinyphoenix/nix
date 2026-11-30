@@ -26,13 +26,19 @@
 
   ../../hm-modules/sway/displays.nix
   # LaTeX: Zed + texlab + Zathura
-  ../../hm-modules/LaTex/latex.nix
+  ../../hm-modules/zed/latex.nix
 
   # Präsentationen mit Presenter-Ansicht (pdfpc + Sway-Regeln)
   ../../hm-modules/pdfpc.nix
 
   # Neuer Super-Productivity-Task per tofi (Super+T)
   ../../hm-modules/tofi/task.nix
+
+  # UML-Modellierung (Visual Paradigm CE)
+  ../../hm-modules/visual-paradigm.nix
+
+  # PlantUML mit Live-Vorschau (puml-watch)
+  ../../hm-modules/zed/plantuml.nix
 
   (
     { pkgs, ... }:
@@ -45,6 +51,7 @@
         inetutils # telnet-Client (nur Client, kein telnetd)
         ncdu
         libreoffice
+        #vivaldi
         #vscode-fhs
         super-productivity
       ];
