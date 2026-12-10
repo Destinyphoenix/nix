@@ -41,6 +41,30 @@
     #   };
     # };
   };
+  environment.etc."brave/policies/managed/security.json".text = builtins.toJSON {
+    # --- Kern-Sicherheit ----------------------------------------------------
+    # HTTPS-Only: http-Seiten zeigen eine Warnung, die man durchklicken kann
+    # (nötig für Captive Portals), die Einstellung selbst ist gesperrt.
+    HttpsOnlyMode = "force_enabled";
+    BlockThirdPartyCookies = true;
+    # Kein Leak der echten IP über WebRTC an ProtonVPN vorbei.
+    WebRtcIPHandling = "default_public_interface_only";
+    BackgroundModeEnabled = false;
+    # DoH nur, wenn der System-Resolver es kann; sonst normales DNS.
+    DnsOverHttpsMode = "automatic";
+
+    # --- Telemetrie aus -----------------------------------------------------
+    MetricsReportingEnabled = false;
+    BraveP3AEnabled = false;
+    BraveStatsPingEnabled = false;
+    BraveWebDiscoveryEnabled = false;
+
+    # --- Brave-Extras aus (weniger Angriffsfläche) ---------------------------
+    BraveRewardsDisabled = true;
+    BraveWalletDisabled = true;
+    BraveVPNDisabled = true;
+    BraveAIChatEnabled = false;
+  };
   environment.etc."brave/policies/managed/spellcheck.json".text = builtins.toJSON {
     # --- Spellcheck languages -----------------------------------------------
     # SpellcheckLanguage nimmt Chromium-Sprachcodes (nicht BCP-47 mit

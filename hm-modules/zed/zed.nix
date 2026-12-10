@@ -76,7 +76,7 @@
 
       # --- Editor behaviour -------------------------------------------------
       format_on_save = "on";
-      relative_line_numbers = true; # sensible with vim mode
+      relative_line_numbers = "enabled"; # sensible with vim mode
       terminal.shell.program = "fish"; # you use fish
 
       # --- Nix language server ----------------------------------------------

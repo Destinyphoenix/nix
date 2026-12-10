@@ -28,6 +28,11 @@
       "--ozone-platform-hint=auto"
       "--enable-wayland-ime"
       "--force-dark-mode"
+      # Unter Sway erkennt Brave keinen Desktop und fällt sonst auf
+      # "basic" zurück (Cookies/Passwörter mit festem, bekanntem
+      # Schlüssel) – so liegt der Schlüssel im gnome-keyring
+      # (modules/keyring.nix).
+      "--password-store=gnome-libsecret"
     ];
   };
 }

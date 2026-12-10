@@ -39,6 +39,7 @@
         ./modules/terminal.nix
         ./modules/cleanup.nix
         ./modules/brave-policies.nix
+        ./modules/keyring.nix
         ./modules/extra-disks.nix
         #./modules/docker.nix
         ./modules/bluetooth.nix
