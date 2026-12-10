@@ -23,6 +23,10 @@
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
 
+  # Tastaturlayout für TTY und Login (tuigreet) – HIER ÄNDERN.
+  # Das Layout in Sway ist separat: `xkb_layout` in hm-modules/sway/hm-sway.nix.
+  console.keyMap = "de";
+
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
