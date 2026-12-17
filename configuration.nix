@@ -80,6 +80,9 @@
       "flakes"
     ];
     auto-optimise-store = true;
+    # GC behält Build-Abhängigkeiten von gerooteten Pfaden (nix-direnv-Shells)
+    keep-outputs = true;
+    keep-derivations = true;
   };
 
   programs.nix-ld.enable = true; # compability

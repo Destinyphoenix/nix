@@ -78,6 +78,7 @@
       format_on_save = "on";
       relative_line_numbers = "enabled"; # sensible with vim mode
       terminal.shell.program = "fish"; # you use fish
+      load_direnv = "direct"; # Zed-Default; lädt per `direnv export json`, ohne Shell-Hook
 
       # --- Nix language server ----------------------------------------------
       languages.Nix.language_servers = [ "nixd" ];

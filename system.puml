@@ -1,0 +1,101 @@
+@startuml system
+title Mein NixOS-System
+
+top to bottom direction
+skinparam defaultFontName Noto Sans
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam rectangle {
+  RoundCorner 8
+  BackgroundColor #FFFFFF
+  BorderColor #8A7F76
+}
+
+rectangle inputs #F3EFEA [
+  <b>Flake-Inputs</b> (gepinnt in flake.lock)
+  ----
+  nixpkgs (nixos-unstable)
+  home-manager
+  ponytail (Claude-Code-Plugin)
+]
+
+rectangle theme #F3EFEA [
+  <b>theme.nix</b>
+  ----
+  Farben und Schrift
+]
+
+rectangle flake #FBE3D0 [
+  <b>flake.nix</b>
+  ----
+  mkHost baut jeden Host aus
+  Defaults + Host-Ergänzungen
+]
+
+rectangle "**Gemeinsame Basis beider Hosts**" as basis #FAFAFA {
+  rectangle nixos #DCE8F3 [
+    <b>System: NixOS</b>
+    configuration.nix + modules/
+    ----
+    <b>Login:</b> greetd + tuigreet, gnome-keyring
+    <b>Desktop:</b> Sway, Theming
+    <b>Netzwerk:</b> NetworkManager, Firewall, Bluetooth
+    <b>Audio, Druck:</b> PipeWire, CUPS
+    <b>Shell:</b> fish
+    <b>Browser:</b> Firefox, Brave-Richtlinien
+    <b>Konten:</b> phoenix, steam (eingeschränkt)
+    <b>Wartung:</b> systemd-boot, tägliche Nix-GC
+    <b>Platten:</b> extra-disks
+    ----
+    <i>je Host eingetragen:</i> Docker, Proton VPN
+  ]
+
+  rectangle hm #DDEEDD [
+    <b>Benutzer phoenix: Home Manager</b>
+    home.nix + hm-modules/
+    ----
+    <b>Sway:</b> Tasten, swaybar, swayidle, swaylock,
+    mako, wpaperd, satty
+    <b>Menüs (tofi):</b> Apps, WLAN, Bluetooth, Audio,
+    Rechner, Websuche
+    <b>Terminal:</b> kitty, fish, starship, yazi
+    <b>Entwicklung:</b> Zed, Git + GPG, Claude Code
+    <b>Apps:</b> Brave, Obsidian
+    <b>Optik:</b> GTK-/Qt-Theming
+    ----
+    <i>je Host eingetragen:</i> kanshi (Monitore), LaTeX,
+    LibreOffice, Super Productivity, ncdu, traceroute, telnet
+  ]
+}
+
+rectangle laptop #FFF3C9 [
+  <b>Host: laptop</b>
+  hosts/laptop/
+  ----
+  <b>Nur hier (System):</b>
+  Gaming-Boot (Steam), eduroam, ZSA-Tastatur
+  <b>Nur hier (Benutzer):</b>
+  pdfpc, Visual Paradigm, PlantUML,
+  tofi-task, Akku-Warnung
+]
+
+rectangle desktop #FFF3C9 [
+  <b>Host: desktop</b>
+  hosts/desktop/
+  ----
+  <b>Nur hier (System):</b>
+  YubiKey
+  <b>Nur hier (Benutzer):</b>
+  Steam, Proton VPN beim Sway-Start
+]
+
+inputs -down-> flake
+theme -down-> flake : nur für\nHome Manager
+flake -down-> basis : specialArgs (System)\nextraSpecialArgs (Benutzer)
+nixos -right[hidden]- hm
+
+basis -down-> laptop
+basis -down-> desktop
+
+@enduml

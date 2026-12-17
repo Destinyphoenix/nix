@@ -35,7 +35,7 @@
   ../../hm-modules/tofi/task.nix
 
   # UML-Modellierung (Visual Paradigm CE)
-  ../../hm-modules/visual-paradigm.nix
+  #../../hm-modules/visual-paradigm.nix
 
   # PlantUML mit Live-Vorschau (puml-watch)
   ../../hm-modules/zed/plantuml.nix

@@ -42,6 +42,13 @@
   # zu haben.
   home.sessionVariables.XDG_CONFIG_HOME = "$HOME/.config";
 
+  # Lädt Flake-Dev-Shells (`use flake` in .envrc) beim Betreten des Ordners;
+  # nix-direnv cached sie und legt GC-Roots an. Fish-Hook ist per Default an.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
