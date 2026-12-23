@@ -5,6 +5,8 @@
 # SSH-Keys oder den pass-/GPG-Store des Hauptkontos. Login läuft weiterhin
 # über tuigreet mit Passwort (siehe modules/login.nix) – nur der
 # Berechtigungsumfang ist eingeschränkt.
+# Ausnahme tv: dort Auto-Login in die TV-Oberfläche, ohne Passwort
+# (siehe hosts/tv/tv.nix).
 {
   users.users.steam = {
     isNormalUser = true;

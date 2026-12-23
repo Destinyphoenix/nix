@@ -1,6 +1,7 @@
 # Nix config
 
-NixOS + Home Manager flake with two hosts: `laptop` and `desktop`.
+NixOS + Home Manager flake with three hosts: `laptop`, `desktop` and `tv`
+(TV PC, see [its README](hosts/tv/README.md)).
 
 These steps take a fresh NixOS install to a working Sway desktop. Commands use
 `laptop`; replace it with `desktop` where needed. New to Nix? Read

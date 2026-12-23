@@ -160,6 +160,16 @@
           #   theme = import ./themes/xyz-theme.nix;
           #   #extraModules = [ ./modules/ollama.nix ];
         };
+
+        # Multimedia-PC am Fernseher (Plasma Bigscreen) – ohne Defaults, siehe
+        # hosts/tv/nix-modules.nix
+        tv = mkHost {
+          hostname = "tv";
+          username = "phoenix";
+          fullName = "phoenix";
+          mail = "phoenix.l6iz7@passmail.net";
+          useDefaultValues = false;
+        };
       };
     };
 }
