@@ -36,6 +36,31 @@ let
     # ohne -f: blockiert bis zum Entsperren
     ${swaylock}
   '';
+
+  # Alt+Tab: blättert durch alle Fenster der sichtbaren Workspaces, am Ende
+  # eines Bildschirms weiter auf dem nächsten (links -> rechts). `focus next`
+  # kann das nicht, es bleibt in der Tab-Gruppe. Argument: 1 vor, -1 zurück.
+  cycleWindows = pkgs.writeShellScript "cycle-windows" ''
+    id=$(${swaymsg} -t get_tree | ${lib.getExe pkgs.jq} --argjson step "$1" '
+      [ [ .nodes[] | select(.current_workspace) ] | sort_by(.rect.x, .rect.y)[]
+        | .current_workspace as $ws | .nodes[] | select(.name == $ws)
+        | recurse(.nodes[], .floating_nodes[]) | select(.pid) ]
+      | (map(.focused) | index(true)) as $i
+      | if length == 0 then empty
+        elif $i == null then .[0].id
+        else .[($i + $step) % length].id end')
+    [ -z "$id" ] || ${swaymsg} "[con_id=$id] focus"
+  '';
+
+  # Startet ein tofi-Menü und hält die Super-Leiste (swaybar.nix) solange
+  # verborgen. Sonst verschwindet sie beim Loslassen von Super auf allen
+  # Bildschirmen, und Sway 1.12 nimmt tofi dabei den Tastaturfokus weg
+  # (arrange_layers setzt has_exclusive_layer für jeden Output zurück).
+  menu = pkgs.writeShellScript "menu" ''
+    trap '${swaymsg} bar bar-full mode hide' EXIT
+    ${swaymsg} bar bar-full mode invisible
+    "$@"
+  '';
 in
 {
   imports = [
@@ -58,7 +83,7 @@ in
       # Entspricht deinen Hyprland-Binds  bindm mouse:272 / mouse:273.
       floating.modifier = "Mod4";
 
-      # HM setzt sonst "no" -> Alt+Tab bliebe am letzten Tab stehen.
+      # HM setzt sonst "no" -> Super+Pfeil bliebe am letzten Fenster stehen.
       focus.wrapping = "yes";
 
       window = {
@@ -109,10 +134,10 @@ in
         #"Mod4+Shift+e" = "exec kitty --title yazi -e yazi"; # terminal Dateimanager
         "Mod4+Shift+e" = "exec kitty --class yazi --title yazi -e yazi"; # terminal Dateimanager, floatend
         "Mod4+v" = "floating toggle"; # togglefloating
-        "Mod4+r" = "exec tofi-drun --drun-launch=true"; # $menu
+        "Mod4+r" = "exec ${menu} tofi-drun --drun-launch=true"; # $menu
         "Mod4+b" = "exec brave"; # Flags (u. a. password-store) in hm-modules/brave.nix
         "Mod4+f" = "fullscreen"; # fullscreen, 0
-        "Mod4+n" = "exec networkmanager_dmenu"; # WLAN-Picker (tofi)
+        "Mod4+n" = "exec ${menu} networkmanager_dmenu"; # WLAN-Picker (tofi)
         # Mod4+p (pseudo, dwindle) hat kein Sway-Äquivalent -> entfällt
 
         # --- Fokus (deine Belegung: j = hoch, k = runter) ---
@@ -121,10 +146,10 @@ in
         "Mod4+Up" = "focus up";
         "Mod4+Down" = "focus down";
 
-        # --- Tabs: Super+Tab schaltet Tabs an/aus, Alt+Tab blättert ---
+        # --- Super+Tab schaltet Tabs an/aus, Alt+Tab blättert durch Fenster ---
         "Mod4+Tab" = "layout toggle tabbed split";
-        "Mod1+Tab" = "focus next";
-        "Mod1+Shift+Tab" = "focus prev";
+        "Mod1+Tab" = "exec ${cycleWindows} 1";
+        "Mod1+Shift+Tab" = "exec ${cycleWindows} -1";
 
         # --- Workspace wechseln (swaysome: pro Output namespaced) ---
         "Mod4+1" = "exec swaysome focus 1";
@@ -172,13 +197,13 @@ in
         "Mod4+F10" = "exec gammastep -O 4000"; # manuell warm
 
         "Mod4+l" = "exec ${lockScreen}";
-        "Mod4+Shift+b" = "exec tofi-bluetooth"; # Bluetooth-Picker (tofi)
-        "Mod4+Shift+a" = "exec tofi-audio-output";
-        "Mod4+Shift+m" = "exec tofi-audio-input";
-        "Mod4+Shift+v" = "exec tofi-video-input";
-        "Mod4+Shift+c" = "exec tofi-calculator";
-        "Mod4+Shift+q" = "exec tofi-websearch";
-        "Mod4+t" = "exec tofi-task"; # neuer Super-Productivity-Task
+        "Mod4+Shift+b" = "exec ${menu} tofi-bluetooth"; # Bluetooth-Picker (tofi)
+        "Mod4+Shift+a" = "exec ${menu} tofi-audio-output";
+        "Mod4+Shift+m" = "exec ${menu} tofi-audio-input";
+        "Mod4+Shift+v" = "exec ${menu} tofi-video-input";
+        "Mod4+Shift+c" = "exec ${menu} tofi-calculator";
+        "Mod4+Shift+q" = "exec ${menu} tofi-websearch";
+        "Mod4+t" = "exec ${menu} tofi-task"; # neuer Super-Productivity-Task
 
         # --- Benachrichtigungen (mako) ---
         "Mod4+x" = "exec ${makoctl} dismiss"; # oberste schließen

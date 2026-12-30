@@ -46,6 +46,22 @@ in
         show_symlink = true;
       };
 
+      # Nicht über $EDITOR: Super+Shift+E startet yazi ohne Shell, dort gilt
+      # noch das nano aus dem NixOS-Default. Erster Eintrag = Enter, der Rest
+      # über "O".
+      opener.edit = [
+        {
+          run = "zeditor %s";
+          desc = "Zed";
+          orphan = true; # läuft weiter, wenn yazi geschlossen wird
+        }
+        {
+          run = "vim %s";
+          desc = "Vim";
+          block = true;
+        }
+      ];
+
       preview = {
         image_filter = "lanczos3";
         image_quality = 90;

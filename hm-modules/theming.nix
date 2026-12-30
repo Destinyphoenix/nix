@@ -14,6 +14,19 @@
 # aus theme.nix.
 { pkgs, theme, ... }:
 {
+  # Mauszeiger für Sway, GTK und XWayland. Zum Wechseln name/package tauschen.
+  home.pointerCursor = {
+    enable = true;
+    # name = "Bibata-Modern-Amber";
+    # package = pkgs.bibata-cursors;
+    name = "phinger-cursors-light";
+    package = pkgs.phinger-cursors;
+    size = 24;
+    gtk.enable = true;
+    sway.enable = true;
+    x11.enable = true;
+  };
+
   gtk = {
     enable = true;
     theme = {
@@ -23,11 +36,6 @@
     iconTheme = {
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
-    };
-    cursorTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-      size = 24;
     };
     colorScheme = "dark";
     font = {

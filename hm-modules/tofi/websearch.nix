@@ -40,7 +40,6 @@ in
     # --- Verhalten ----------------------------------------------------
     ascii-input        = true
     hint-font          = false
-    late-keyboard-init = true
     hide-cursor        = true
     num-results        = 0
     prompt-text        = "󰍉 "

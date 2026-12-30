@@ -33,7 +33,6 @@
     # --- Input / Verhalten ------------------------------------------------
     ascii-input        = true
     hint-font          = false
-    late-keyboard-init = true
     hide-cursor        = true
     num-results        = 6
     prompt-text        = "❯ "

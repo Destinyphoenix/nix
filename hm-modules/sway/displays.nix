@@ -54,6 +54,124 @@
             ];
           }
           {
+            # Lenovo-Dockingstation: nur der externe Monitor, Laptop-Panel
+            # aus. Monitor per Name statt Port, da sich die DP-Nummer am
+            # Dock ändern kann.
+            profile.name = "dock";
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "disable";
+              }
+              {
+                criteria = "iiyama Corporation PL2770H 0x00000027";
+                status = "enable";
+                position = "0,0";
+              }
+            ];
+          }
+          {
+            # Dockingstation mit beiden Monitoren: iiyama links, ASUS
+            # rechts, Laptop-Panel aus.
+            profile.name = "dock-dual";
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "disable";
+              }
+              {
+                criteria = "iiyama Corporation PL2770H 0x00000027";
+                status = "enable";
+                position = "0,0";
+              }
+              {
+                criteria = "ASUSTek COMPUTER INC ASUS VP28U 0x0001A56B";
+                status = "enable";
+                # 4K@60 plus iiyama lehnt die Grafikkarte über das Dock ab (per
+                # wlr-randr --dryrun geprüft); 4K ginge hier nur mit 30 Hz.
+                mode = "2560x1440@59.951Hz";
+                scale = 1.0;
+                position = "1920,0"; # = Breite des iiyama
+              }
+            ];
+          }
+          {
+            # Dockingstation nur mit dem ASUS: volle 4K-Auflösung.
+            profile.name = "dock-asus";
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "disable";
+              }
+              {
+                criteria = "ASUSTek COMPUTER INC ASUS VP28U 0x0001A56B";
+                status = "enable";
+                mode = "3840x2160@59.996Hz";
+                scale = 2.0;
+                position = "0,0";
+              }
+            ];
+          }
+          {
+            # Wie dock-triple, aber der linke iiyama steckt am HDMI-Port des
+            # Laptops: entlastet das Dock, der ASUS schafft so 1440p. Muss vor
+            # dock-triple stehen, dessen "*" sonst auch HDMI-A-1 erfasst.
+            profile.name = "dock-triple-hdmi";
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "disable";
+              }
+              {
+                criteria = "HDMI-A-1";
+                status = "enable";
+                position = "0,0";
+              }
+              {
+                criteria = "ASUSTek COMPUTER INC ASUS VP28U 0x0001A56B";
+                status = "enable";
+                mode = "2560x1440@59.951Hz"; # Grund siehe dock-dual
+                scale = 1.0;
+                position = "1920,0";
+              }
+              {
+                criteria = "*"; # der iiyama am Dock
+                status = "enable";
+                position = "4480,0"; # = 1920 (iiyama) + 2560 (ASUS)
+              }
+            ];
+          }
+          {
+            # Dockingstation mit drei Monitoren: iiyama links, ASUS mittig,
+            # zweiter iiyama rechts, Laptop-Panel aus.
+            profile.name = "dock-triple";
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "disable";
+              }
+              {
+                criteria = "iiyama Corporation PL2770H 0x00000027";
+                status = "enable";
+                position = "0,0";
+              }
+              {
+                criteria = "ASUSTek COMPUTER INC ASUS VP28U 0x0001A56B";
+                status = "enable";
+                # Mehr als 1080p lehnt die Grafikkarte mit zwei iiyamas am Dock ab;
+                # der rechte Monitor fiel dann auf 1280x1024 zurück.
+                mode = "1920x1080@60Hz";
+                scale = 1.0;
+                position = "1920,0";
+              }
+              {
+                criteria = "*"; # dritter Monitor, egal an welchem Port
+                status = "enable";
+                position = "3840,0"; # = 1920 (iiyama) + 1920 (ASUS)
+              }
+            ];
+          }
+          {
             profile.name = "docked";
             profile.outputs = [
               {

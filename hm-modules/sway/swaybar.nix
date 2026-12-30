@@ -98,6 +98,7 @@ in
         };
       }
       // {
+        id = "bar-full"; # wird in hm-sway.nix (menu) angesprochen
         mode = "hide";
         hiddenState = "hide";
         extraConfig = "modifier Mod4";
