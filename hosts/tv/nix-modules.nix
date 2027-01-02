@@ -8,5 +8,6 @@
   ../../modules/terminal.nix
   ../../modules/cleanup.nix
   ../../modules/steam-user.nix
+  ../../modules/extra-disks.nix
   ./tv.nix
 ]

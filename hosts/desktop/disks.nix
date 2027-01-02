@@ -6,9 +6,10 @@
 #                        gebootet wird (siehe specialisations/gaming.nix)
 #
 # Quick-Guide zum Ergänzen einer neuen Platte:
-#   1. `lsblk -f` auf dem Host ausführen, UUID + Dateisystemtyp notieren
-#   2. Unten im passenden Array (extraDisks oder extraDisksGaming) einen
-#      Eintrag anhängen:
+#   1. `bash ~/nixos/hosts/disks.sh` auf dem Host ausführen: zeigt alle
+#      Platten und gibt fertige Einträge aus
+#   2. Den Eintrag unten ins passende Array (extraDisks oder extraDisksGaming)
+#      einfügen, mountPoint nach Wunsch umbenennen:
 #        {
 #          mountPoint = "/mnt/mein-mountpoint";
 #          uuid = "xxxx-xxxx-...";
