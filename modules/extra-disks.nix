@@ -11,6 +11,8 @@
   ...
 }:
 {
+  # Beim Booten statt per x-systemd.automount einhängen: So sind die Platten schon da,
+  # wenn Steam startet, und der Dateimanager fragt nicht nach dem Admin-Passwort.
   fileSystems = lib.listToAttrs (
     map (disk: {
       name = disk.mountPoint;
@@ -19,7 +21,6 @@
         fsType = disk.fsType or "xfs";
         options = [
           "nofail"
-          "x-systemd.automount"
           "x-systemd.device-timeout=10"
           "x-systemd.mkdir"
         ]
