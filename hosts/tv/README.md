@@ -1,17 +1,18 @@
 # TV host
 
-A PC connected to the TV over HDMI and used with a Steam Controller (2026). It
-boots straight into [Plasma Bigscreen](https://plasma-bigscreen.org) with large
-tiles for Steam Big Picture, Netflix, Disney+, Prime Video and Spotify.
+A PC connected to the TV over HDMI and used with a Steam Controller (2026). After
+login it opens [Plasma Bigscreen](https://plasma-bigscreen.org) with large tiles
+for Steam Big Picture, Netflix, Disney+, Prime Video and Spotify.
 
 There are two accounts:
 
 | Account | Use |
 | --- | --- |
-| `steam` | Logs in automatically and runs the TV interface. No password, no sudo. |
+| `steam` | Shown as "Gaming (eingeschränkt)" at login. Runs the TV interface. No sudo. |
 | `phoenix` | Maintenance in a text console. |
 
-Anyone at the device can use the streaming accounts signed in there.
+Logging in needs a keyboard. Once `steam` is logged in, anyone at the device can
+use the streaming accounts signed in there.
 
 ## Install
 
@@ -37,6 +38,15 @@ a keyboard.
    sudo nixos-rebuild boot --flake .#tv
    reboot
    ```
+
+4. Press `Ctrl+Alt+F3`, log in as `phoenix` and set the password for the TV
+   account:
+
+   ```sh
+   sudo passwd steam
+   ```
+
+   Then press `Ctrl+Alt+F1` or `F2` and log in as "Gaming (eingeschränkt)".
 
 Skip the remaining steps of the main README. They describe the Sway desktop.
 
@@ -72,7 +82,7 @@ Bigscreen controls back.
 
 Nothing is configured here, so the Plasma defaults apply: the screen dims after
 5 minutes without input, turns off after 10, and the PC suspends after 15. There
-is no lock screen, because the `steam` account has no password.
+is no lock screen, because the controller cannot type a password.
 
 The controller's USB receiver may wake the PC. This also depends on the BIOS (USB wake).
 
@@ -113,6 +123,7 @@ nire
 
 | Problem | Try |
 | --- | --- |
+| A wallet password is requested after login | The wallet's password must match the login password. Change it in KWalletManager |
 | Controller does nothing | Quit Steam, then unplug the receiver and plug it back in |
 | Streaming is not sharp | Expected: browsers on Linux get 720p to 1080p at best, because 4K needs hardware DRM. Use the TV's own apps for 4K |
 | No 4K at 120 Hz | Needs Linux 7.4 or later, plus an HDMI 2.1 graphics card, cable and TV port |

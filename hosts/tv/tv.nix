@@ -1,12 +1,12 @@
 # hosts/tv/tv.nix
 #
-# Multimedia-PC am Fernseher: startet ohne Login in Plasma Bigscreen (große
-# Kacheln), bedient wird alles mit dem Steam Controller (2026).
+# Multimedia-PC am Fernseher: startet nach dem Login in Plasma Bigscreen
+# (große Kacheln), bedient wird alles mit dem Steam Controller (2026).
 { pkgs, lib, ... }:
 let
-  # password-store=basic: Beim Auto-Login wird kein Schlüsselbund entsperrt,
-  # Brave würde sonst nach dessen Passwort fragen.
-  brave = "${lib.getExe pkgs.brave} --start-fullscreen --password-store=basic";
+  # Im Paket statt pro Kachel, damit auch Braves eigenes Symbol KWallet nutzt.
+  bravePackage = pkgs.brave.override { commandLineArgs = "--password-store=kwallet6"; };
+  brave = "${lib.getExe bravePackage} --start-fullscreen";
 
   # Web-Apps, die man in den Bigscreen-Einstellungen anlegt, starten unter diesem
   # Namen Bigscreens eigenen Mini-Browser. Hier stattdessen Brave (letztes
@@ -94,8 +94,8 @@ in
     sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
     # Ausweg bei Problemen mit Bigscreen: "plasma" (normaler Desktop)
     defaultSession = "plasma-bigscreen-wayland";
-    # Eingeschränktes Konto, siehe modules/steam-user.nix
-    autoLogin.user = "steam";
+    # Kein Auto-Login: Erst das Login-Passwort entsperrt KWallet, sonst warten
+    # z. B. Spotify und Brave auf dessen Passwort.
   };
 
   environment.systemPackages = [
@@ -103,7 +103,7 @@ in
     pkgs.kdePackages.plasma-bigscreen
     # Bigscreen lädt dessen QML-Modul; die Firewall bleibt zu
     pkgs.kdePackages.kdeconnect-kde
-    pkgs.brave
+    bravePackage
     webappInBrave
     pkgs.papirus-icon-theme # Kachel-Logos
   ]
@@ -159,7 +159,7 @@ in
       InputMethod[$i]=/run/current-system/sw/share/applications/org.kde.plasma.keyboard.desktop
     '';
 
-    # Das Konto hat kein Passwort – eine Bildschirmsperre wäre endgültig.
+    # Keine Bildschirmsperre: Mit dem Controller lässt sich kein Passwort eingeben.
     "xdg/kscreenlockerrc".text = ''
       [Daemon]
       Autolock=false
