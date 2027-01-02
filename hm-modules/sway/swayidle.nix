@@ -62,4 +62,37 @@ in
       }
     ];
   };
+
+  # Wachhalten (Super+Shift+I in hm-sway.nix): ersetzt swayidle durch eine
+  # Instanz ohne Timeouts. Die Events bleiben, damit beim Zuklappen weiter
+  # gesperrt wird. wlinhibit geht nicht: Sway 1.12 ignoriert Inhibitoren ohne
+  # Fenster.
+  systemd.user.services.keep-awake = {
+    Unit = {
+      Description = "Wachhalten (swayidle ohne Timeouts)";
+      Conflicts = [ "swayidle.service" ];
+      After = [
+        "swayidle.service"
+        "graphical-session.target"
+      ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      Environment = [ "PATH=${lib.makeBinPath [ pkgs.bash ]}" ];
+      ExecStart = pkgs.writeShellScript "keep-awake-idle" ''
+        exec ${lib.getExe config.services.swayidle.package} -w ${
+          lib.escapeShellArgs (
+            lib.concatLists (
+              lib.mapAttrsToList (event: command: [
+                event
+                command
+              ]) (lib.filterAttrs (_: command: command != null && command != "") config.services.swayidle.events)
+            )
+          )
+        }
+      '';
+      Restart = "on-failure";
+      KillMode = "process"; # wie swayidle.service: laufendes swaylock nicht mitbeenden
+    };
+  };
 }

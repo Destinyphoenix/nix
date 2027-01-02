@@ -18,9 +18,10 @@ let
   swaylock = lib.getExe config.programs.swaylock.package;
   swaymsg = "${pkgs.sway}/bin/swaymsg";
   makoctl = lib.getExe' config.services.mako.package "makoctl";
+  systemctl = "${lib.getBin pkgs.systemd}/bin/systemctl";
 
   # Super+L: sperren, dann ohne Eingabe nach 5 s Bildschirm aus, nach 3 min
-  # Suspend. Eigene swayidle-Instanz, die nur so lange lebt wie swaylock –
+  # Suspend (nicht bei Wachhalten). Eigene swayidle-Instanz, die nur so lange lebt wie swaylock –
   # die normalen Idle-Zeiten aus swayidle.nix bleiben unberührt.
   lockScreen = pkgs.writeShellScript "lock-screen" ''
     # schon gesperrt -> nicht noch eine Instanz starten
@@ -29,7 +30,7 @@ let
     ${lib.getExe config.services.swayidle.package} \
       timeout 5 "${swaymsg} 'output * power off'" \
       resume "${swaymsg} 'output * power on'" \
-      timeout 180 "${lib.getBin pkgs.systemd}/bin/systemctl suspend" &
+      timeout 180 "${systemctl} --user -q is-active keep-awake || ${systemctl} suspend" &
     idle=$!
     trap 'kill "$idle"' EXIT
 
@@ -60,6 +61,26 @@ let
     trap '${swaymsg} bar bar-full mode hide' EXIT
     ${swaymsg} bar bar-full mode invisible
     "$@"
+  '';
+
+  # Leisten-Symbole für Wachhalten/Nicht stören sofort aktualisieren
+  # (signal = 4 in swaybar.nix).
+  refreshBar = "${pkgs.procps}/bin/pkill -RTMIN+4 i3status-rs";
+
+  # Wachhalten an/aus: keep-awake.service und swayidle.service schließen sich
+  # gegenseitig aus (Conflicts in swayidle.nix), der Start des einen beendet
+  # den anderen.
+  keepAwake = pkgs.writeShellScript "keep-awake" ''
+    if ${systemctl} --user -q is-active keep-awake; then
+      ${systemctl} --user start swayidle
+    else
+      ${systemctl} --user start keep-awake
+    fi
+    ${refreshBar}
+  '';
+  doNotDisturb = pkgs.writeShellScript "do-not-disturb" ''
+    ${makoctl} mode -t do-not-disturb
+    ${refreshBar}
   '';
 in
 {
@@ -209,7 +230,9 @@ in
         "Mod4+x" = "exec ${makoctl} dismiss"; # oberste schließen
         "Mod4+Shift+x" = "exec ${makoctl} dismiss --all"; # alle schließen
         "Mod4+Ctrl+x" = "exec ${makoctl} restore"; # letzte wiederherstellen
-        "Mod4+Shift+d" = "exec ${makoctl} mode -t do-not-disturb"; # Nicht stören an/aus
+        "Mod4+d" = "exec ${doNotDisturb}"; # Nicht stören an/aus
+
+        "Mod4+Shift+i" = "exec ${keepAwake}"; # Wachhalten an/aus
 
         "Mod4+a" = "exec kitty --class claude  --directory ~/Documents/Info --title claude -e claude";
         #command = "${swaylock} -f";

@@ -55,6 +55,9 @@
     pulse.enable = true;
   };
 
+  # USB-Laufwerke in Nautilus anzeigen und einhängen (aktiviert auch udisks2).
+  services.gvfs.enable = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   # username/fullName kommen jetzt aus specialArgs (siehe flake.nix -> mkHost).
   users.users.${username} = {

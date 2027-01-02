@@ -125,6 +125,21 @@ in
           block = "sound";
           format = " $icon ";
         }
+        # Nur sichtbar, solange aktiv; hm-sway.nix aktualisiert per Signal.
+        {
+          block = "custom";
+          command = "if ${lib.getBin pkgs.systemd}/bin/systemctl --user -q is-active keep-awake; then echo 󰅶; fi"; # Wachhalten
+          hide_when_empty = true;
+          interval = "once";
+          signal = 4;
+        }
+        {
+          block = "custom";
+          command = "if ${lib.getExe' config.services.mako.package "makoctl"} mode | ${lib.getExe pkgs.gnugrep} -qx do-not-disturb; then echo 󰂛; fi"; # Nicht stören
+          hide_when_empty = true;
+          interval = "once";
+          signal = 4;
+        }
         # Blinkt nur beim Entladen unter 10 %, sonst unsichtbar.
         {
           block = "custom";

@@ -59,9 +59,10 @@ built-in defaults:
 | D-pad / left stick | Navigate |
 | `A` / `B` | Open / back |
 | Right stick, move and press | Mouse and left click |
-| Steam button | Home overlay: go home, switch or close apps |
+| Steam button, then `A` on "Home" | Back to the home screen. The same overlay switches and closes apps |
 
-The streaming services are normal websites, so expect to use the mouse there.
+The streaming services are normal websites in Brave, so expect to use the mouse
+there. Web apps added in the Bigscreen settings open in Brave too.
 
 Bigscreen stops handling the controller while another program has it open. In
 Steam, the Steam controls apply instead. Quit Steam completely to get the

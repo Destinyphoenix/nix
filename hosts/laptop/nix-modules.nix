@@ -8,6 +8,7 @@
   ../../modules/protonvpn.nix
 
   ../../modules/eduroam/default.nix
+  ../../modules/yubikey.nix
 
   # Inline-Overrides / enable-Regeln nur für diesen Host
   # {

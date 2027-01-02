@@ -4,6 +4,21 @@
 # Kacheln), bedient wird alles mit dem Steam Controller (2026).
 { pkgs, lib, ... }:
 let
+  # password-store=basic: Beim Auto-Login wird kein Schlüsselbund entsperrt,
+  # Brave würde sonst nach dessen Passwort fragen.
+  brave = "${lib.getExe pkgs.brave} --start-fullscreen --password-store=basic";
+
+  # Web-Apps, die man in den Bigscreen-Einstellungen anlegt, starten unter diesem
+  # Namen Bigscreens eigenen Mini-Browser. Hier stattdessen Brave (letztes
+  # Argument = Adresse, evtl. ohne https://).
+  webappInBrave = lib.hiPrio (
+    pkgs.writeShellScriptBin "plasma-bigscreen-webapp" ''
+      url="''${@: -1}"
+      case "$url" in *://*) ;; *) url="https://$url" ;; esac
+      exec ${brave} --app="$url"
+    ''
+  );
+
   # Streaming-Dienst als Brave-App-Fenster im Vollbild.
   streamingApp =
     {
@@ -17,9 +32,7 @@ let
       package = pkgs.makeDesktopItem {
         inherit name icon;
         desktopName = title;
-        # password-store=basic: Beim Auto-Login wird kein Schlüsselbund
-        # entsperrt, Brave würde sonst nach dessen Passwort fragen.
-        exec = "${lib.getExe pkgs.brave} --app=https://${host}/ --start-fullscreen --password-store=basic";
+        exec = "${brave} --app=https://${host}/";
         categories = [ "AudioVideo" ];
         # Fensterkennung von Brave – so holt die Kachel eine laufende App nach
         # vorn, statt sie doppelt zu öffnen.
@@ -91,9 +104,19 @@ in
     # Bigscreen lädt dessen QML-Modul; die Firewall bleibt zu
     pkgs.kdePackages.kdeconnect-kde
     pkgs.brave
+    webappInBrave
     pkgs.papirus-icon-theme # Kachel-Logos
   ]
   ++ map (tile: tile.package) tiles;
+
+  # Deutsche Tastatur am Login-Bildschirm; für die TV-Oberfläche siehe kxkbrc.
+  services.xserver.xkb.layout = "de";
+
+  # Brave ist der einzige Browser, damit auch Links dort landen.
+  programs.firefox.enable = lib.mkForce false;
+
+  # Brave nativ unter Wayland, sonst erscheint dort keine Bildschirmtastatur.
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Kein Autostart (Variante dafür unten): Bigscreen schaltet seine Controller-Steuerung
   # ab, solange ein anderes Programm (z. B. Steam) den Controller offen hat.
@@ -117,6 +140,24 @@ in
 
       '') tiles
     );
+
+    # Deutsches Layout für angeschlossene Tastaturen ...
+    "xdg/kxkbrc".text = ''
+      [Layout]
+      LayoutList=de
+      Use=true
+    '';
+    # ... und für die Bildschirmtastatur
+    "xdg/plasmakeyboardrc".text = ''
+      [General]
+      enabledLocales=de_DE
+    '';
+    # Bigscreen sucht die Bildschirmtastatur unter /usr/share, das gibt es auf
+    # NixOS nicht. [$i] = von Bigscreen nicht überschreibbar.
+    "xdg/kwinrc".text = ''
+      [Wayland]
+      InputMethod[$i]=/run/current-system/sw/share/applications/org.kde.plasma.keyboard.desktop
+    '';
 
     # Das Konto hat kein Passwort – eine Bildschirmsperre wäre endgültig.
     "xdg/kscreenlockerrc".text = ''
