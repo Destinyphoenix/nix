@@ -232,7 +232,7 @@ in
         "Mod4+Ctrl+x" = "exec ${makoctl} restore"; # letzte wiederherstellen
         "Mod4+d" = "exec ${doNotDisturb}"; # Nicht stören an/aus
 
-        "Mod4+Shift+i" = "exec ${keepAwake}"; # Wachhalten an/aus
+        "Mod4+Shift+I" = "exec ${keepAwake}"; # Wachhalten an/aus
 
         "Mod4+a" = "exec kitty --class claude  --directory ~/Documents/Info --title claude -e claude";
         #command = "${swaylock} -f";

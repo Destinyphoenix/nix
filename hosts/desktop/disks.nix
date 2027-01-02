@@ -6,10 +6,10 @@
 #                        gebootet wird (siehe specialisations/gaming.nix)
 #
 # Quick-Guide zum Ergänzen einer neuen Platte:
-#   1. `bash ~/nixos/hosts/disks.sh` auf dem Host ausführen: zeigt alle
-#      Platten und gibt fertige Einträge aus
-#   2. Den Eintrag unten ins passende Array (extraDisks oder extraDisksGaming)
-#      einfügen, mountPoint nach Wunsch umbenennen:
+#   1. `bash ~/nixos/hosts/disks.sh <host>` auf dem Host ausführen: trägt alle
+#      einhängbaren Platten unten in extraDisks ein (ohne <host>: tv)
+#   2. mountPoint nach Wunsch umbenennen, Unerwünschtes löschen, reine
+#      Gaming-Platten nach extraDisksGaming verschieben. Ein Eintrag:
 #        {
 #          mountPoint = "/mnt/mein-mountpoint";
 #          uuid = "xxxx-xxxx-...";

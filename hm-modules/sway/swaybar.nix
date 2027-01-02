@@ -126,12 +126,14 @@ in
           format = " $icon ";
         }
         # Nur sichtbar, solange aktiv; hm-sway.nix aktualisiert per Signal.
+        # shell: sonst nimmt i3status-rust $SHELL, und fish kennt kein "if …; then".
         {
           block = "custom";
           command = "if ${lib.getBin pkgs.systemd}/bin/systemctl --user -q is-active keep-awake; then echo 󰅶; fi"; # Wachhalten
           hide_when_empty = true;
           interval = "once";
           signal = 4;
+          shell = lib.getExe pkgs.bash;
         }
         {
           block = "custom";
@@ -139,6 +141,7 @@ in
           hide_when_empty = true;
           interval = "once";
           signal = 4;
+          shell = lib.getExe pkgs.bash;
         }
         # Blinkt nur beim Entladen unter 10 %, sonst unsichtbar.
         {
